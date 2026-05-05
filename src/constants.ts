@@ -29,3 +29,7 @@ export const STAGGER_ITEM = {
   initial: { y: 20, opacity: 0 },
   animate: { y: 0, opacity: 1 }
 };
+
+/** One-time access fee to unlock claim filing. */
+export const CLAIM_FILING_FEE_INR = 100;
+export const CLAIM_FILING_FEE_PAISE = CLAIM_FILING_FEE_INR * 100;

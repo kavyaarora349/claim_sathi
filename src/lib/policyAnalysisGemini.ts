@@ -7,7 +7,11 @@ import { parseJsonFromModelText } from './openaiClient';
 const MAX_POLICY_BYTES = 14 * 1024 * 1024;
 
 function envStr(name: string): string | undefined {
-  if (name === 'GEMINI_API_KEY') return typeof process !== 'undefined' ? process.env.GEMINI_API_KEY : undefined;
+  if (name === 'GEMINI_API_KEY') {
+    const direct = typeof process !== 'undefined' ? process.env.GEMINI_API_KEY : undefined;
+    const viteKey = (import.meta.env.VITE_GEMINI_API_KEY as string | undefined)?.trim();
+    return direct?.trim() || viteKey || undefined;
+  }
   if (name === 'GEMINI_POLICY_ANALYSIS_MODEL') return typeof process !== 'undefined' ? process.env.GEMINI_POLICY_ANALYSIS_MODEL : undefined;
   
   const p =
